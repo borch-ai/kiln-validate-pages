@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sinope Press — Darkly Illustrated Picture Books for Anxious Adults</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Independent publishing imprint making darkly comic, vintage-illustrated picture books for exhausted, mildly panicked adults. Innocent at a glance; unsettling upon reading.">
+  <link rel="canonical" href="https://sinopepress.com/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sinope Press — Darkly Illustrated Picture Books for Anxious Adults">
+  <meta property="og:description" content="Innocent at a glance; unsettling upon reading. Classic bedtime craft meets modern 2 AM dread.">
+  <meta property="og:url" content="https://sinopepress.com/">
+  <meta property="og:image" content="https://sinopepress.com/assets/seal.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <script>window.lighthouse = window.lighthouse || function() { (window.lighthouse.q = window.lighthouse.q || []).push(arguments) }</script>
+  <script defer data-domain="sinopepress.com" src="https://lh.sinopepress.com/js/lighthouse.js"></script>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #141518;
+      --surface-hover: #191b1f;
+      --ink: #f4ede0;
+      --muted: #a69e8f;
+      --accent: #d6b87c;
+      --accent-hover: #e5ca91;
+      --rule: rgba(214, 184, 124, 0.26);
+      --rule-strong: rgba(214, 184, 124, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 3rem 1.25rem 4rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(214, 184, 124, 0.08), transparent 52%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      padding: 0.5rem 0 2.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .moth-mark {
+      display: block;
+      width: 118px;
+      height: auto;
+      margin: 0 auto 1.15rem;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+    }
+    .eyebrow {
+      margin: 0 0 0.45rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 0.65rem;
+      font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .tagline {
+      margin: 0 auto 0.6rem;
+      max-width: 44ch;
+      font-size: 1.32rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+    .credo {
+      margin: 0 auto;
+      max-width: 54ch;
+      font-size: 1.08rem;
+      color: #d6cebe;
+      text-wrap: balance;
+    }
+    .catalog {
+      padding: 2.75rem 0 2.5rem;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .section-head h2 {
+      margin: 0 0 0.35rem;
+      font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.6rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--rule-strong);
+      background: var(--surface-hover);
+    }
+    .card-cover {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #101114;
+      overflow: hidden;
+      border-bottom: 1px solid var(--rule);
+    }
+    .card-cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: rgba(13, 14, 16, 0.86);
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.25rem 1.3rem 1.35rem;
+    }
+    .card-title {
+      margin: 0 0 0.5rem;
+      font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 400;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+    .card-desc {
+      margin: 0 0 1.15rem;
+      flex: 1;
+      font-size: 0.98rem;
+      color: #cbc2b2;
+    }
+    .card-cta {
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .card:hover .card-cta {
+      color: var(--accent-hover);
+    }
+    .imprint-note {
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .imprint-note p {
+      margin: 0 auto;
+      max-width: 58ch;
+      font-size: 1.02rem;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+    .site-footer {
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      margin: 0 0 0.6rem;
+      color: #c8bfae;
+      letter-spacing: 0.03em;
+    }
+    .footer-links a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .footer-links a:hover {
+      color: var(--accent-hover);
+    }
+    .privacy-disclosure {
+      margin-top: 0.45rem;
+    }
+    .privacy-disclosure summary {
+      display: inline-block;
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      list-style: none;
+    }
+    .privacy-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+    .privacy-body {
+      margin: 0.9rem auto 0;
+      padding: 1rem 1.2rem;
+      max-width: 36rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: rgba(20, 21, 24, 0.82);
+      text-align: left;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #cfc7b8;
+    }
+    .privacy-body p {
+      margin: 0 0 0.55rem;
+    }
+    .privacy-body p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <img class="moth-mark" src="assets/moth.png" alt="Sinope Press death's-head moth colophon">
+      <p class="eyebrow">Independent Publishing Imprint</p>
+      <h1>Sinope Press</h1>
+      <p class="tagline">Darkly Illustrated Picture Books for Anxious Adults</p>
+      <p class="credo">Innocent at a glance; unsettling upon reading. Classic bedtime rhythms and pen-and-ink craft paired with the quiet modern dreads that keep grown-ups awake at 2:14 AM.</p>
+    </header>
+
+    <main>
+      <section class="catalog" aria-labelledby="catalog-heading">
+        <div class="section-head">
+          <h2 id="catalog-heading">Forthcoming Editions</h2>
+          <p>32-page illustrated print editions. Select a title to preview or join the print-run waitlist.</p>
+        </div>
+
+        <div class="grid">
+          <a class="card" href="doomscrolling/">
+            <div class="card-cover">
+              <img src="doomscrolling/cover.png" alt="If You Give a Human a Phone at Midnight">
+              <span class="card-badge">In Print Proof</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">If You Give a Human a Phone at Midnight</h3>
+              <p class="card-desc">A bedtime cautionary tale for the chronically online, tracing the midnight chain reaction from checking the weather at 11:58 PM to existential dread at 3:42 AM.</p>
+              <span class="card-cta">Preview Edition &rarr;</span>
+            </div>
+          </a>
+
+          <a class="card" href="radon/">
+            <div class="card-cover">
+              <img src="radon/cover.png" alt="Goodnight Everyone">
+              <span class="card-badge">Waitlist Open</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Goodnight Everyone</h3>
+              <p class="card-desc">A darkly comic bedtime parody honoring the silent, odorless presence of household radon gas drifting up from a finished basement.</p>
+              <span class="card-cta">Join Waitlist &rarr;</span>
+            </div>
+          </a>
+
+          <a class="card" href="forever-chemicals/">
+            <div class="card-cover">
+              <img src="forever-chemicals/cover.png" alt="What To Expect When You're Expecting Forever Chemicals">
+              <span class="card-badge">Waitlist Open</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">What To Expect When You&rsquo;re Expecting Forever Chemicals</h3>
+              <p class="card-desc">An expectant couple&rsquo;s eerily cheerful nursery prep through non-stick cookware, waterproof coats, tap water, and baby bottles.</p>
+              <span class="card-cta">Join Waitlist &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="imprint-note" aria-label="About Sinope Press">
+        <p>Named in the spirit of Diogenes of Sinope &mdash; who kept a lantern lit in broad daylight and lived out of a ceramic jar &mdash; Sinope Press publishes small-batch satirical picture books with zero inventory bloat and maximum deadpan restraint.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <p class="footer-links">
+        &copy; 2026 Sinope Press &middot;
+        <a href="https://www.reddit.com/user/sinopepress/" rel="noopener">u/sinopepress</a>
+      </p>
+      <details class="privacy-disclosure" id="privacy">
+        <summary>Privacy Policy</summary>
+        <div class="privacy-body">
+          <p><strong>Publisher:</strong> Sinope Press is an independent book imprint publishing illustrated print editions.</p>
+          <p><strong>Waitlist emails:</strong> If you submit your email on any forthcoming edition page, we store only your email address and referral source solely to send a one-time notice if and when that title goes to print. We never sell, rent, or share email addresses with third parties.</p>
+          <p><strong>Analytics:</strong> This site uses cookie-free, privacy-first analytics to count aggregate page views and button clicks. No advertising cookies or cross-site trackers are set.</p>
+          <p><strong>Opt-out &amp; deletion:</strong> You may opt out or request removal at any time by replying to any launch notice.</p>
+        </div>
+      </details>
+    </footer>
+  </div>
+</body>
+</html>
