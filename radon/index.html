@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Goodnight Everyone — Sinope Press</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dark parody of &#39;Goodnight Moon&#39; about the silent, odorless dangers of household radon gas in a finished basement">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Goodnight Everyone — Sinope Press">
+  <meta property="og:description" content="Dark parody of &#39;Goodnight Moon&#39; about the silent, odorless dangers of household radon gas in a finished basement">
+  <meta property="og:url" content="https://borch-ai.github.io/kiln-validate-pages/radon/">
+  <meta property="og:image" content="https://borch-ai.github.io/kiln-validate-pages/radon/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <script>window.lighthouse = window.lighthouse || function() { (window.lighthouse.q = window.lighthouse.q || []).push(arguments) }</script>
+  <script defer data-domain="borch-ai.github.io" src="https://lh.sinopepress.com/js/lighthouse.js"></script>
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #141518;
+      --ink: #f4ede0;
+      --muted: #a69e8f;
+      --accent: #d6b87c;
+      --accent-hover: #e5ca91;
+      --rule: rgba(214, 184, 124, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.25rem 3.5rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(214, 184, 124, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+    }
+    .book-stage {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .book-cover {
+      position: relative;
+      width: min(100%, 400px);
+      overflow: hidden;
+      border-radius: 3px 8px 8px 3px;
+      background: #17181b;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.72),
+        0 6px 16px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(244, 237, 224, 0.14);
+    }
+    .book-cover.cover-square { aspect-ratio: 1 / 1; }
+    .book-cover.cover-portrait { aspect-ratio: 2 / 3; max-width: 340px; }
+    .book-cover.cover-landscape { aspect-ratio: 16 / 9; max-width: 480px; }
+    .book-cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+    }
+    .book-spine {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 16px;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(0, 0, 0, 0.5) 38%,
+        rgba(255, 255, 255, 0.1) 62%,
+        transparent 100%
+      );
+      z-index: 3;
+    }
+    .cover-top {
+      position: absolute;
+      inset: 0 0 auto 0;
+      padding: 1.35rem 1.6rem 2.75rem;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 10, 12, 0.88) 0%,
+        rgba(9, 10, 12, 0.56) 58%,
+        transparent 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+    .cover-title {
+      margin: 0;
+      font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+      font-size: clamp(1.3rem, 3.8vw, 1.78rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-wrap: balance;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
+    }
+    .cover-bottom {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 2rem 1.5rem 1rem;
+      background: linear-gradient(
+        0deg,
+        rgba(9, 10, 12, 0.88) 0%,
+        rgba(9, 10, 12, 0.48) 55%,
+        transparent 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+    .cover-imprint {
+      display: inline-block;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    }
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 0.9rem;
+      font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.18;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    .pitch {
+      margin: 0 auto 1.15rem;
+      max-width: 48ch;
+      font-size: 1.18rem;
+      color: #ddd4c3;
+    }
+    .edition-meta {
+      margin: 0 0 1.85rem;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 0.95rem 2.25rem;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--accent);
+      color: #121210;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease, color 0.18s ease;
+    }
+    .cta-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .cta-btn:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+    .cta-btn.cta-confirmed {
+      background: transparent;
+      color: var(--accent);
+      cursor: default;
+    }
+    .cta-confirm {
+      margin: 1rem auto 0;
+      max-width: 40ch;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+    .waitlist-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin: 0 auto;
+      max-width: 30rem;
+    }
+    .waitlist-input {
+      flex: 1 1 14rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(232, 200, 125, 0.45);
+      border-radius: 4px;
+      background: rgba(244, 239, 229, 0.06);
+      color: var(--ink);
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.08rem;
+    }
+    .waitlist-input::placeholder {
+      color: var(--muted);
+    }
+    .waitlist-input:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+    .cta-error {
+      margin: 0.85rem auto 0;
+      max-width: 40ch;
+      font-size: 0.95rem;
+      color: #e28773;
+    }
+    .site-footer {
+      margin: 2.75rem auto 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      max-width: 30rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-imprint {
+      margin: 0;
+      color: #c8bfae;
+      letter-spacing: 0.03em;
+      text-wrap: balance;
+    }
+    .footer-note {
+      margin: 0.35rem 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+    .privacy-disclosure {
+      margin-top: 0.7rem;
+    }
+    .privacy-disclosure summary {
+      display: inline-block;
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      list-style: none;
+    }
+    .privacy-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+    .privacy-disclosure summary:hover {
+      color: var(--accent-hover);
+    }
+    .privacy-disclosure summary:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .privacy-body {
+      margin: 0.85rem auto 0;
+      padding: 0.95rem 1.1rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: rgba(20, 21, 24, 0.78);
+      text-align: left;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #cfc7b8;
+    }
+    .privacy-body p {
+      margin: 0 0 0.55rem;
+    }
+    .privacy-body p:last-child {
+      margin-bottom: 0;
+    }
+    .privacy-body a {
+      color: var(--accent);
+      text-underline-offset: 2px;
+    }
+    .privacy-body a:hover {
+      color: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="book-stage">
+      <div class="book-cover cover-square" style="aspect-ratio: 1024 / 1024">
+        <span class="book-spine" aria-hidden="true"></span>
+        <img src="cover.png" alt="Goodnight Everyone">
+        <div class="cover-top" aria-hidden="true">
+          <p class="cover-title">Goodnight Everyone</p>
+        </div>
+        <div class="cover-bottom" aria-hidden="true">
+          <span class="cover-imprint">Sinope Press</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="eyebrow">Sinope Press &middot; Forthcoming Edition</p>
+    <h1>Goodnight Everyone</h1>
+    <p class="pitch">Dark parody of &#39;Goodnight Moon&#39; about the silent, odorless dangers of household radon gas in a finished basement</p>
+    <p class="edition-meta">32-Page Illustrated Edition · 8.5 × 8.5 in</p>
+    <form id="waitlist-form" class="waitlist-form" data-endpoint="https://lh.sinopepress.com/api/waitlist" data-site-id="borch-ai.github.io" data-book-id="radon" onsubmit="return handleWaitlistSubmit(event)">
+      <input type="email" id="waitlist-email" class="waitlist-input" name="email" placeholder="you@example.com" aria-label="Email address" required autocomplete="email">
+      <button type="submit" id="cta-btn" class="cta-btn">Notify Me When Available</button>
+    </form>
+    <p id="cta-error" class="cta-error" role="alert" hidden></p>
+    <p id="cta-confirm" class="cta-confirm" role="status" aria-live="polite" hidden>
+      Interest recorded. We&rsquo;ll let you know as soon as the print run opens.
+    </p>
+
+    <footer class="site-footer" role="contentinfo">
+      <p class="footer-imprint">Published by Sinope Press &middot; Forthcoming Print Edition Preview</p>
+      <p class="footer-note">One-time launch notice only. We never sell or share your email.</p>
+      <details class="privacy-disclosure" id="privacy">
+        <summary>Privacy Policy</summary>
+        <div class="privacy-body">
+          <p><strong>Publisher:</strong> Sinope Press is an independent book imprint. This page previews a forthcoming print edition to gauge reader interest before printing.</p>
+          <p><strong>Waitlist email:</strong> If you submit your email address, we store only your email and referral source solely to send a one-time notice if and when <em>Goodnight Everyone</em> becomes available. We never sell, rent, or share your email with third parties.</p>
+          <p><strong>Analytics:</strong> This page uses cookie-free, privacy-first analytics to record aggregate page views and button clicks. No advertising cookies or cross-site trackers are set.</p>
+          <p><strong>Opt-out &amp; deletion:</strong> You may opt out or request removal at any time by replying to any launch notice.</p>
+        </div>
+      </details>
+    </footer>
+  </main>
+
+  <script>
+    function handleNotifyClick(btn) {
+      if (btn.disabled) {
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "You\u2019re on the List";
+      btn.classList.add("cta-confirmed");
+      if (typeof window.lighthouse === "function") {
+        window.lighthouse("CTA Click");
+      }
+      var confirmEl = document.getElementById("cta-confirm");
+      if (confirmEl) {
+        confirmEl.hidden = false;
+      }
+    }
+
+    function handleWaitlistSubmit(evt) {
+      evt.preventDefault();
+      var form = document.getElementById("waitlist-form");
+      var input = document.getElementById("waitlist-email");
+      var btn = document.getElementById("cta-btn");
+      var confirmEl = document.getElementById("cta-confirm");
+      var errorEl = document.getElementById("cta-error");
+      if (!form || !input || !btn || btn.disabled) {
+        return false;
+      }
+      var email = (input.value || "").trim();
+      if (!email) {
+        return false;
+      }
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+      btn.disabled = true;
+      btn.textContent = "Recording\u2026";
+      if (typeof window.lighthouse === "function") {
+        window.lighthouse("CTA Click");
+      }
+      var utmSource = "";
+      try {
+        var params = new URLSearchParams(window.location.search);
+        utmSource = params.get("utm_source") || "";
+      } catch (e) {}
+      var payload = {
+        site_id: form.getAttribute("data-site-id") || "",
+        book_id: form.getAttribute("data-book-id") || "",
+        email: email,
+        utm_source: utmSource
+      };
+      fetch(form.getAttribute("data-endpoint"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function(res) {
+        if (!res.ok) {
+          throw new Error("Could not save email right now. Please check your address and try again.");
+        }
+        input.disabled = true;
+        btn.textContent = "You\u2019re on the List";
+        btn.classList.add("cta-confirmed");
+        if (confirmEl) {
+          confirmEl.hidden = false;
+        }
+      }).catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = "Notify Me When Available";
+        if (errorEl) {
+          errorEl.textContent = err && err.message ? err.message : "Could not submit right now. Please try again.";
+          errorEl.hidden = false;
+        }
+      });
+      return false;
+    }
+  </script>
+</body>
+</html>
