@@ -143,7 +143,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.06);
     }
     .card-badge {
       position: absolute;
@@ -166,12 +165,20 @@
       padding: 1.25rem 1.3rem 1.35rem;
     }
     .card-title {
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.65rem;
       font-family: "IM Fell English", "EB Garamond", Georgia, serif;
       font-size: 1.32rem;
       font-weight: 400;
       line-height: 1.22;
       color: var(--ink);
+    }
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .card-title {
+        min-height: calc(1.22em * 3);
+      }
     }
     .card-desc {
       margin: 0 0 1.15rem;
@@ -271,7 +278,7 @@
       <section class="catalog" aria-labelledby="catalog-heading">
         <div class="section-head">
           <h2 id="catalog-heading">Forthcoming Editions</h2>
-          <p>32-page illustrated print editions. Select a title to preview or join the print-run waitlist.</p>
+          <p>Illustrated print editions. Select a title to preview or join the print-run waitlist.</p>
         </div>
 
         <div class="grid">
@@ -282,7 +289,7 @@
             </div>
             <div class="card-body">
               <h3 class="card-title">If You Give a Human a Phone at Midnight</h3>
-              <p class="card-desc">At 11:58 PM, you only meant to check the weather. Thirty-two illustrated pages later, it is 3:42 AM and you are deep in a comment-section argument about the Bronze Age.</p>
+              <p class="card-desc">At 11:58 PM, you only meant to check the weather. Hours later, it is 3:42 AM and you are deep in a comment-section argument about the Bronze Age.</p>
               <span class="card-cta">Preview Edition &rarr;</span>
             </div>
           </a>
