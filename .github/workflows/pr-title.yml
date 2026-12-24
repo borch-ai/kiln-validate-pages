@@ -1,0 +1,17 @@
+name: PR Title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  statuses: write
+  pull-requests: read
+
+jobs:
+  check:
+    uses: borch-ai/.github/.github/workflows/pr-title.yml@68a9e5b12aa89825cbc422a66f530b99f878bd15 # v0.8.0
