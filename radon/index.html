@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <title>Goodnight Everyone — Sinope Press</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A quiet bedtime book for homeowners — honoring the warm lamp, the cozy armchair, and the silent, odorless gas drifting up through the basement slab.">
+  <meta name="description" content="Rendered in warm mid-century gouache and gentle rhyming verse, Goodnight Everyone celebrates the timeless rituals of bedtime: building a blanket fort, ignoring a glowing 4.2 on the utility shelf, and promising to call the inspector next Tuesday.">
+  <link rel="canonical" href="https://sinopepress.com/radon/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Goodnight Everyone — Sinope Press">
-  <meta property="og:description" content="A quiet bedtime book for homeowners — honoring the warm lamp, the cozy armchair, and the silent, odorless gas drifting up through the basement slab.">
+  <meta property="og:description" content="A cautionary bedtime picture book about building a blanket fort, ignoring a glowing 4.2 on the utility shelf, and promising to call the inspector next Tuesday.">
   <meta property="og:url" content="https://sinopepress.com/radon/">
-  <meta property="og:image" content="https://sinopepress.com/radon/cover.png">
+  <meta property="og:image" content="https://sinopepress.com/radon/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sinopepress.com/radon/og-card.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
@@ -20,11 +25,13 @@
     :root {
       --bg: #0d0e10;
       --surface: #141518;
+      --surface-hover: #191b1f;
       --ink: #f4ede0;
       --muted: #a69e8f;
       --accent: #d6b87c;
       --accent-hover: #e5ca91;
       --rule: rgba(214, 184, 124, 0.28);
+      --rule-strong: rgba(214, 184, 124, 0.48);
     }
     * { box-sizing: border-box; }
     body {
@@ -33,7 +40,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2.5rem 1.25rem 3.5rem;
+      padding: 2.5rem 1.25rem 3.75rem;
       background:
         radial-gradient(circle at 50% 0%, rgba(214, 184, 124, 0.08), transparent 55%),
         var(--bg);
@@ -44,17 +51,17 @@
     }
     main {
       width: 100%;
-      max-width: 560px;
+      max-width: 820px;
       text-align: center;
     }
     .book-stage {
       display: flex;
       justify-content: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1.9rem;
     }
     .book-cover {
       position: relative;
-      width: min(100%, 400px);
+      width: min(100%, 390px);
       overflow: hidden;
       border-radius: 3px 8px 8px 3px;
       background: #17181b;
@@ -64,14 +71,12 @@
         inset 0 0 0 1px rgba(244, 237, 224, 0.14);
     }
     .book-cover.cover-square { aspect-ratio: 1 / 1; }
-    .book-cover.cover-portrait { aspect-ratio: 2 / 3; max-width: 340px; }
-    .book-cover.cover-landscape { aspect-ratio: 16 / 9; max-width: 480px; }
     .book-cover img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.06);
+      transform: scale(1.03);
     }
     .book-spine {
       position: absolute;
@@ -93,8 +98,8 @@
       padding: 1.35rem 1.6rem 2.75rem;
       background: linear-gradient(
         180deg,
-        rgba(9, 10, 12, 0.88) 0%,
-        rgba(9, 10, 12, 0.56) 58%,
+        rgba(9, 10, 12, 0.78) 0%,
+        rgba(9, 10, 12, 0.42) 58%,
         transparent 100%
       );
       z-index: 2;
@@ -103,7 +108,7 @@
     .cover-title {
       margin: 0;
       font-family: "IM Fell English", "EB Garamond", Georgia, serif;
-      font-size: clamp(1.3rem, 3.8vw, 1.78rem);
+      font-size: clamp(1.35rem, 3.8vw, 1.82rem);
       font-weight: 400;
       line-height: 1.18;
       letter-spacing: 0.02em;
@@ -111,14 +116,21 @@
       text-wrap: balance;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
     }
+    .cover-subtitle {
+      margin: 0.3rem 0 0;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #e4d9c4;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
     .cover-bottom {
       position: absolute;
       inset: auto 0 0 0;
       padding: 2rem 1.5rem 1rem;
       background: linear-gradient(
         0deg,
-        rgba(9, 10, 12, 0.88) 0%,
-        rgba(9, 10, 12, 0.48) 55%,
+        rgba(9, 10, 12, 0.84) 0%,
+        rgba(9, 10, 12, 0.42) 55%,
         transparent 100%
       );
       z-index: 2;
@@ -141,26 +153,175 @@
       text-transform: uppercase;
       color: var(--accent);
     }
+    .eyebrow a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .eyebrow a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
     h1 {
-      margin: 0 0 0.9rem;
+      margin: 0 0 0.25rem;
       font-family: "IM Fell English", "EB Garamond", Georgia, serif;
-      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
       font-weight: 400;
-      line-height: 1.18;
+      line-height: 1.16;
       text-wrap: balance;
       color: var(--ink);
     }
-    .pitch {
-      margin: 0 auto 1.15rem;
-      max-width: 48ch;
+    .subtitle {
+      margin: 0 0 1.25rem;
       font-size: 1.18rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+    .couplet {
+      margin: 0 auto 0.95rem;
+      max-width: 44ch;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: #eae2d3;
+      line-height: 1.5;
+    }
+    .pitch {
+      margin: 0 auto 1.25rem;
+      max-width: 52ch;
+      font-size: 1.14rem;
       color: #ddd4c3;
+      text-wrap: balance;
     }
     .edition-meta {
-      margin: 0 0 1.85rem;
-      font-size: 0.92rem;
-      letter-spacing: 0.06em;
+      margin: 0 auto 2.15rem;
+      font-size: 0.94rem;
+      letter-spacing: 0.05em;
       color: var(--muted);
+    }
+    .edition-meta strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    /* Look Inside 3-spread gallery */
+    .preview-section {
+      margin: 0 auto 2.35rem;
+      padding: 1.65rem 0 1.75rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .preview-label {
+      margin: 0 0 1.15rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .spread-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 680px) {
+      .spread-grid {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+    }
+    .spread-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      text-align: left;
+    }
+    .spread-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--rule-strong);
+      background: var(--surface-hover);
+    }
+    .spread-card:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+    .spread-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-bottom: 1px solid var(--rule);
+    }
+    .spread-card figcaption {
+      padding: 0.8rem 0.9rem 0.9rem;
+      font-size: 0.92rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: #d6cebe;
+      text-align: center;
+    }
+    /* Lightbox dialog */
+    dialog.lightbox {
+      max-width: min(92vw, 680px);
+      padding: 0;
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+    dialog.lightbox::backdrop {
+      background: rgba(6, 7, 9, 0.84);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: rgba(13, 14, 16, 0.85);
+      color: var(--ink);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+    }
+    .lightbox img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .lightbox-caption {
+      margin: 0;
+      padding: 1rem 1.25rem 1.15rem;
+      font-size: 1.05rem;
+      font-style: italic;
+      text-align: center;
+      color: #e6dfd1;
+      border-top: 1px solid var(--rule);
+    }
+    .cta-heading {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      color: #d6cebe;
     }
     .cta-btn {
       display: inline-block;
@@ -231,7 +392,7 @@
       margin: 2.75rem auto 0;
       padding-top: 1.25rem;
       border-top: 1px solid var(--rule);
-      max-width: 30rem;
+      max-width: 32rem;
       font-size: 0.9rem;
       color: var(--muted);
     }
@@ -240,6 +401,13 @@
       color: #c8bfae;
       letter-spacing: 0.03em;
       text-wrap: balance;
+    }
+    .footer-imprint a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    .footer-imprint a:hover {
+      color: var(--accent-hover);
     }
     .footer-note {
       margin: 0.35rem 0 0;
@@ -302,9 +470,10 @@
     <div class="book-stage">
       <div class="book-cover cover-square" style="aspect-ratio: 1024 / 1024">
         <span class="book-spine" aria-hidden="true"></span>
-        <img src="cover.png" alt="Goodnight Everyone">
+        <img src="cover.png" alt="Goodnight Everyone cover art: Grandma in a rocking chair reading to a child in a warm lamp-lit halo">
         <div class="cover-top" aria-hidden="true">
           <p class="cover-title">Goodnight Everyone</p>
+          <p class="cover-subtitle">A Quiet Evening Indoors</p>
         </div>
         <div class="cover-bottom" aria-hidden="true">
           <span class="cover-imprint">Sinope Press</span>
@@ -312,10 +481,32 @@
       </div>
     </div>
 
-    <p class="eyebrow">Sinope Press &middot; Forthcoming Edition</p>
+    <p class="eyebrow"><a href="../">&larr; Sinope Press</a> &middot; In Print Proof</p>
     <h1>Goodnight Everyone</h1>
-    <p class="pitch">A quiet bedtime book for homeowners — honoring the warm lamp, the cozy armchair, and the silent, odorless gas drifting up through the basement slab.</p>
-    <p class="edition-meta">Illustrated Print Edition · 8.5 × 8.5 in</p>
+    <p class="subtitle">A Quiet Evening Indoors</p>
+    <p class="couplet">In a regular house on a regular street,<br>Where a family settles in for the night&hellip;</p>
+    <p class="pitch">Rendered in warm mid-century gouache and gentle rhyming verse, <em>Goodnight Everyone</em> celebrates the timeless rituals of bedtime: building a blanket fort, ignoring a glowing 4.2 on the utility shelf, and promising to call the inspector next Tuesday.</p>
+    <p class="edition-meta">Full-Color Illustrated Paperback &middot; 8.5 &times; 8.5 in &middot; 34 Pages &middot; <strong>$14.95</strong></p>
+
+    <section class="preview-section" aria-label="Look Inside Preview">
+      <p class="preview-label">Look Inside &mdash; Selected Spreads</p>
+      <div class="spread-grid">
+        <figure class="spread-card" tabindex="0" role="button" data-src="spread-1.jpg" data-caption="In the finished basement, painted clean white, / Where a family settles in for the night...">
+          <img src="spread-1.jpg" alt="Finished white basement rec room with Grandma, child beside blanket fort, dog on braided rug, red balloon, and 4.2 monitor" loading="lazy">
+          <figcaption>&ldquo;In the finished basement, painted clean white,<br>Where a family settles in for the night&hellip;&rdquo;</figcaption>
+        </figure>
+        <figure class="spread-card" tabindex="0" role="button" data-src="spread-6.jpg" data-caption="And a digital screen with a four-point-two, / And a Grandma who’s sure that the reading is new.">
+          <img src="spread-6.jpg" alt="Grandma lifting her wire-rimmed glasses in quiet shock at a glowing 4.2 digital radon monitor on a basement shelf" loading="lazy">
+          <figcaption>&ldquo;And a digital screen with a four-point-two,<br>And a Grandma who&rsquo;s sure that the reading is new.&rdquo;</figcaption>
+        </figure>
+        <figure class="spread-card" tabindex="0" role="button" data-src="spread-13.jpg" data-caption="Goodnight sump pump, working away. / Built with a hole where the heavy air lay.">
+          <img src="spread-13.jpg" alt="Dark midnight basement utility corner showing a sump pump in an unsealed concrete pit with pale wisps of heavy air pooling across the floor" loading="lazy">
+          <figcaption>&ldquo;Goodnight sump pump, working away.<br>Built with a hole where the heavy air lay.&rdquo;</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="cta-heading">Join the first print run for a one-time notice when copies go live.</p>
     <form id="waitlist-form" class="waitlist-form" data-endpoint="https://lh.sinopepress.com/api/waitlist" data-site-id="sinopepress.com" data-book-id="radon" onsubmit="return handleWaitlistSubmit(event)">
       <input type="email" id="waitlist-email" class="waitlist-input" name="email" placeholder="you@example.com" aria-label="Email address" required autocomplete="email">
       <button type="submit" id="cta-btn" class="cta-btn">Notify Me When Available</button>
@@ -326,7 +517,7 @@
     </p>
 
     <footer class="site-footer" role="contentinfo">
-      <p class="footer-imprint">Published by Sinope Press &middot; Forthcoming Print Edition Preview</p>
+      <p class="footer-imprint">Published by <a href="../">Sinope Press</a> &middot; <a href="mailto:hello@sinopepress.com">hello@sinopepress.com</a></p>
       <p class="footer-note">One-time launch notice only. We never sell or share your email.</p>
       <details class="privacy-disclosure" id="privacy">
         <summary>Privacy Policy</summary>
@@ -340,7 +531,59 @@
     </footer>
   </main>
 
+  <dialog id="spread-lightbox" class="lightbox" aria-label="Enlarged spread preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
   <script>
+    (function initSpreadLightbox() {
+      var dlg = document.getElementById("spread-lightbox");
+      var dlgImg = document.getElementById("lightbox-img");
+      var dlgCap = document.getElementById("lightbox-caption");
+      var closeBtn = document.getElementById("lightbox-close");
+      if (!dlg || !dlgImg || !dlgCap) return;
+
+      function openSpread(card) {
+        var src = card.getAttribute("data-src");
+        var cap = card.getAttribute("data-caption") || "";
+        var imgEl = card.querySelector("img");
+        dlgImg.src = src;
+        dlgImg.alt = imgEl ? imgEl.alt : "";
+        dlgCap.textContent = cap;
+        if (typeof dlg.showModal === "function") {
+          dlg.showModal();
+        }
+        if (typeof window.lighthouse === "function") {
+          window.lighthouse("Preview Spread");
+        }
+      }
+
+      document.querySelectorAll(".spread-card").forEach(function(card) {
+        card.addEventListener("click", function() { openSpread(card); });
+        card.addEventListener("keydown", function(e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openSpread(card);
+          }
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function() { dlg.close(); });
+      }
+      dlg.addEventListener("close", function() {
+        dlgImg.removeAttribute("src");
+        dlgImg.alt = "";
+      });
+      dlg.addEventListener("click", function(e) {
+        if (e.target === dlg) dlg.close();
+      });
+    })();
+
     function handleNotifyClick(btn) {
       if (btn.disabled) {
         return;
