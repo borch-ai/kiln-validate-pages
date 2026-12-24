@@ -534,7 +534,7 @@
   <dialog id="spread-lightbox" class="lightbox" aria-label="Enlarged spread preview">
     <div class="lightbox-inner">
       <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
-      <img id="lightbox-img" src="" alt="">
+      <img id="lightbox-img" alt="">
       <p class="lightbox-caption" id="lightbox-caption"></p>
     </div>
   </dialog>
@@ -575,6 +575,10 @@
       if (closeBtn) {
         closeBtn.addEventListener("click", function() { dlg.close(); });
       }
+      dlg.addEventListener("close", function() {
+        dlgImg.removeAttribute("src");
+        dlgImg.alt = "";
+      });
       dlg.addEventListener("click", function(e) {
         if (e.target === dlg) dlg.close();
       });
