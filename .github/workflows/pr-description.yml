@@ -1,0 +1,18 @@
+name: PR Description
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    uses: borch-ai/.github/.github/workflows/pr-description.yml@68a9e5b12aa89825cbc422a66f530b99f878bd15 # v0.8.0
